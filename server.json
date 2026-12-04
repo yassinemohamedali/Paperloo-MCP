@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.yassinemohamedali11/paperloo",
+  "name": "io.github.yassinemohamedali/paperloo",
   "title": "Paperloo",
   "description": "Website compliance operations, GDPR/CCPA auditing, and Consent Mode v2 tooling for agencies.",
   "version": "1.0.0",
