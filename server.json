@@ -3,7 +3,7 @@
   "name": "io.github.yassinemohamedali/paperloo",
   "title": "Paperloo",
   "description": "Website compliance operations, GDPR/CCPA auditing, and Consent Mode v2 tooling for agencies.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://paperloo.vercel.app",
   "remotes": [
     {
