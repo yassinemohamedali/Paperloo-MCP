@@ -1,0 +1,92 @@
+# Paperloo MCP Server
+
+**Paperloo** is a Website Compliance Operations platform built for digital agencies, SaaS teams, and engineering workflows. It provides automated GDPR and CCPA auditing, live cookie and tracker scanning, Google Consent Mode v2 and Google Tag Manager setup, WCAG 2.1 accessibility and EU AI Act Article 50 checks, and statutory legal document drafting.
+
+## Remote Endpoint
+
+- **URL:** `https://paperloo.vercel.app/api/mcp`
+- **Transport:** Streamable HTTP (JSON-RPC 2.0)
+
+## Authentication
+
+- **Discovery (No API key required):** `initialize`, `notifications/initialized`, `ping`, and `tools/list` work without credentials.
+- **Tool Execution & Workspace Access (API key required):** All `tools/call` invocations (and reading resources or rendering prompts) require a Paperloo workspace API key sent either as the `X-API-Key` header or as a `Bearer` token (`Authorization: Bearer <YOUR_PAPERLOO_API_KEY>`).
+
+You can create and manage workspace API keys from your Paperloo account dashboard at [https://paperloo.vercel.app](https://paperloo.vercel.app).
+
+## Client Setup
+
+### Claude Desktop
+
+Add the following configuration to your `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "paperloo": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://paperloo.vercel.app/api/mcp",
+        "--header",
+        "X-API-Key:<YOUR_PAPERLOO_API_KEY>"
+      ]
+    }
+  }
+}
+```
+
+### Cursor
+
+Add the following configuration to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in your project):
+
+```json
+{
+  "mcpServers": {
+    "paperloo": {
+      "url": "https://paperloo.vercel.app/api/mcp",
+      "headers": {
+        "X-API-Key": "<YOUR_PAPERLOO_API_KEY>"
+      }
+    }
+  }
+}
+```
+
+*(Alternatively, replace `"X-API-Key": "<YOUR_PAPERLOO_API_KEY>"` with `"Authorization": "Bearer <YOUR_PAPERLOO_API_KEY>"`.)*
+
+## Available Tools
+
+- `audit_site` — Runs a live HTTP/HTTPS multi-vector audit checking TLS, security headers, cookies, tracking scripts, Consent Mode v2, legal policy links, WCAG 2.1 AA DOM metrics, and EU AI Act disclosures.
+- `audit_accessibility` — Evaluates a target URL against WCAG 2.1 AA, WCAG 2.1 AAA, or U.S. Section 508 standards for alt text, landmarks, form labels, title, and language attributes.
+- `audit_ai_transparency` — Evaluates a live website for EU AI Act Article 50 transparency and GDPR Article 22 readiness, including AI chatbot detection, disclosures, and AI crawler policies.
+- `configure_cookie_banner` — Updates and persists cookie consent banner UI settings, Google Consent Mode v2 synchronization, and pre-consent tracker blocking for a monitored site.
+- `get_cookie_banner_script` — Generates a framework-specific cookie consent banner embed snippet (`html`, `react`, `nextjs`, `wordpress`, `webflow`, `shopify`) with Consent Mode v2 default `denied` initialization.
+- `get_consent_banner_code` — Generates developer Google Consent Mode v2 integration code supporting `v2_basic` and `v2_advanced` modes across `html`, `react`, `nextjs`, and `vue`.
+- `configure_gtm_integration` — Configures and saves a Google Tag Manager container binding, Consent Mode v2 default signals, and consent update trigger settings for a monitored site.
+- `get_gtm_container_setup` — Generates ready-to-install Google Tag Manager `<head>` and `<body>` snippets pre-populated with Consent Mode v2 defaults and consent trigger recipes.
+- `scan_cookies` — Scans a target URL for `Set-Cookie` headers and third-party tracking scripts, returning an inventory grouped into Necessary, Analytics, Marketing, and Preferences.
+- `generate_documents` — Synthesizes a tailored statutory legal document suite (Privacy, Terms, Cookie Policy, EULA, Acceptable Use, Disclaimer, Return Policy, Accessibility Statement) from company and jurisdiction inputs.
+- `generate_docs_questionnaire` — Synthesizes a legal compliance document suite from answers gathered against the structured intake questionnaire schema.
+- `generate_dpa` — Generates a standalone GDPR Article 28 Data Processing Addendum (DPA) in Markdown between a named Data Controller and Data Processor.
+- `verify_compliance` — Evaluates a registered site's audit-derived compliance posture and issues a verification hash, compliance status, inline SVG trust badge, and HTML embed snippet.
+- `list_sites` — Lists monitored website properties belonging to your organization with status filters (`all`, `active`, `compliant`, `needs_audit`) and pagination.
+- `get_site` — Retrieves the full stored profile for a single monitored website, including cookie banner configuration, GTM settings, legal documents, and embed snippets.
+- `add_site` — Registers a new monitored website property in your Paperloo workspace with default GDPR/CCPA jurisdictions and embed script.
+- `delete_site` — Permanently removes a monitored website property and its associated compliance records after explicit domain confirmation.
+- `get_questionnaire_schema` — Returns the structured compliance intake questionnaire schema scoped by document type.
+- `export_documents` — Exports legal compliance documents attached to a monitored site in Markdown, semantic HTML, or structured JSON format.
+
+## Example Prompts
+
+1. **Full Client Compliance Audit**
+   > Audit `https://example.com` using Paperloo for GDPR, CCPA, pre-consent cookie tracking, Google Consent Mode v2 defaults, WCAG 2.1 AA accessibility, and EU AI Act Article 50 disclosures, then summarize prioritized remediation steps.
+
+2. **Client Onboarding & Consent Setup**
+   > Register `https://client-site.com` as "Client Co" in Paperloo, scan its cookies, configure Google Consent Mode v2 with GTM container `GTM-XXXXXXX`, and generate a Privacy Policy and Cookie Policy for GDPR and CCPA.
+
+## Links
+
+- **Paperloo Website:** [https://paperloo.vercel.app](https://paperloo.vercel.app)
+- **LLM & Agent Guide:** [https://paperloo.vercel.app/llms.txt](https://paperloo.vercel.app/llms.txt)
