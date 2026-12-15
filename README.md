@@ -1,3 +1,5 @@
+[![AllMCPs Verified](https://allmcps.com/api/badge/paperloo-compliance-mcp)](https://allmcps.com/mcp/paperloo-compliance-mcp?verify=ef42d9d3-890d-48bb-bf35-3a69c7dab0f5)
+
 # Paperloo MCP Server
 
 **Paperloo** is website compliance operations for digital agencies, delivered as a remote MCP server. It runs the same loop your compliance work already follows: **Detect > Explain > Fix > Verify > Document**.
