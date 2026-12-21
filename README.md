@@ -12,6 +12,10 @@
 
 Run it from Claude Desktop, Cursor, or any MCP client. Discovery is open; tool calls need a workspace API key.
 
+## What the audits found
+
+The measurements behind the tool, published separately so you can read them without installing anything: [158 agency sites, one clean browser each: 44% fired trackers before anyone consented](https://dev.to/yassinemohamedali/158-agency-sites-one-clean-browser-each-44-fired-trackers-before-anyone-consented-pok).
+
 ## Remote Endpoint
 
 - **URL:** `https://paperloo.vercel.app/api/mcp`
