@@ -2,6 +2,8 @@
 
 # Paperloo MCP Server
 
+[![Listed on clauderules.net](https://clauderules.net/api/badge/io-github-yassinemohamedali-paperloo)](https://clauderules.net/mcp/io-github-yassinemohamedali-paperloo)
+
 **Paperloo** is website compliance operations for digital agencies, delivered as a remote MCP server. It runs the same loop your compliance work already follows: **Detect > Explain > Fix > Verify > Document**.
 
 - **Detect**: live audits of TLS, security headers, cookies and third-party trackers, WCAG 2.1 AA, and EU AI Act Article 50 disclosures.
