@@ -4,12 +4,12 @@
 
 [![Listed on clauderules.net](https://clauderules.net/api/badge/io-github-yassinemohamedali-paperloo)](https://clauderules.net/mcp/io-github-yassinemohamedali-paperloo)
 
-**Paperloo** is website compliance operations for digital agencies, delivered as a remote MCP server. It runs the same loop your compliance work already follows: **Detect > Explain > Fix > Verify > Document**.
+**Paperloo** gives digital agencies tools to inspect website privacy and consent signals, save consent settings, and draft policies over MCP. It does not determine legal compliance.
 
-- **Detect**: live audits of TLS, security headers, cookies and third-party trackers, WCAG 2.1 AA, and EU AI Act Article 50 disclosures.
-- **Explain**: every finding arrives with the statute or standard behind it and the priority to fix it.
-- **Fix**: Consent Mode v2 defaults, Google Tag Manager wiring, and pre-consent tracker blocking, with ready-to-paste embed snippets.
-- **Verify**: re-audit a site and get a verification hash, an evidence summary and an embeddable badge that states what was measured.
+- **Detect**: inspect HTTPS, response headers, cookie headers and tracker references. Optional checks cover selected accessibility and AI disclosure markers in the fetched HTML.
+- **Explain**: see what the scan observed, what it could not measure, and suggested next checks.
+- **Configure**: save banner and Google Consent Mode settings, and get embed snippets to install and test on the live site.
+- **Review audit records**: retrieve stored technical audit results and their timestamp, a record ID, a legacy status label, and inline SVG badge markup. This does not run a new audit or certify compliance. There is no hosted badge or HTML embed snippet.
 - **Document**: policy suites, DPAs and accessibility statements drafted from your jurisdiction and company inputs, for counsel to review.
 
 Run it from Claude Desktop, Cursor, or any MCP client. Discovery is open; tool calls need a workspace API key.
@@ -74,33 +74,33 @@ Add the following configuration to `~/.cursor/mcp.json` (or `.cursor/mcp.json` i
 
 ## Available Tools
 
-- `audit_site`: Runs a live HTTP/HTTPS multi-vector audit checking TLS, security headers, cookies, tracking scripts, Consent Mode v2, legal policy links, WCAG 2.1 AA DOM metrics, and EU AI Act disclosures.
-- `audit_accessibility`: Evaluates a target URL against WCAG 2.1 AA, WCAG 2.1 AAA, or U.S. Section 508 standards for alt text, landmarks, form labels, title, and language attributes.
-- `audit_ai_transparency`: Evaluates a live website for EU AI Act Article 50 transparency and GDPR Article 22 readiness, including AI chatbot detection, disclosures, and AI crawler policies.
-- `configure_cookie_banner`: Updates and persists cookie consent banner UI settings, Google Consent Mode v2 synchronization, and pre-consent tracker blocking for a monitored site.
-- `get_cookie_banner_script`: Generates a framework-specific cookie consent banner embed snippet (`html`, `react`, `nextjs`, `wordpress`, `webflow`, `shopify`) with Consent Mode v2 default `denied` initialization.
+- `audit_site`: Checks a page’s HTTPS, response headers, response cookies, and tracker, consent and policy markers in HTML. By default it checks selected accessibility and AI disclosure markers. The optional browser pass is reported separately if available. Static scores summarize the technical checks, not legal compliance or proof that tags were blocked.
+- `audit_accessibility`: Checks the fetched HTML for alt attributes, landmarks, form labels, a title and page language. Reference settings affect scoring; the tool does not establish WCAG or Section 508 conformance.
+- `audit_ai_transparency`: Looks for possible assistant and disclosure markers in the HTML it reads. Does not assess AI Act or GDPR compliance, automated decisions, or crawler policies. It can miss widgets injected by JavaScript.
+- `configure_cookie_banner`: Saves banner appearance and settings for Consent Mode v2 and tracker blocking. Returns a preview and embed snippet, without installing or testing the banner.
+- `get_cookie_banner_script`: Returns banner embed code for `html`, `react`, `nextjs`, `wordpress`, `webflow`, or `shopify`, with saved consent defaults or denied fallbacks.
 - `get_consent_banner_code`: Generates developer Google Consent Mode v2 integration code supporting `v2_basic` and `v2_advanced` modes across `html`, `react`, `nextjs`, and `vue`.
 - `configure_gtm_integration`: Configures and saves a Google Tag Manager container binding, Consent Mode v2 default signals, and consent update trigger settings for a monitored site.
 - `get_gtm_container_setup`: Generates ready-to-install Google Tag Manager `<head>` and `<body>` snippets pre-populated with Consent Mode v2 defaults and consent trigger recipes.
-- `scan_cookies`: Scans a target URL for `Set-Cookie` headers and third-party tracking scripts, returning an inventory grouped into Necessary, Analytics, Marketing, and Preferences.
-- `generate_documents`: Synthesizes a tailored legal document suite (Privacy, Terms, Cookie Policy, EULA, Acceptable Use, Disclaimer, Return Policy, Accessibility Statement) from company and jurisdiction inputs.
-- `generate_docs_questionnaire`: Synthesizes a legal compliance document suite from answers gathered against the structured intake questionnaire schema.
-- `generate_dpa`: Generates a standalone GDPR Article 28 Data Processing Addendum (DPA) in Markdown between a named Data Controller and Data Processor.
-- `verify_compliance`: Evaluates a registered site's audit evidence and issues a verification hash, an evidence summary, an inline SVG badge that states what was measured, and an HTML embed snippet.
-- `list_sites`: Lists monitored website properties belonging to your organization with status filters (`all`, `active`, `compliant`, `needs_audit`) and pagination.
-- `get_site`: Retrieves the full stored profile for a single monitored website, including cookie banner configuration, GTM settings, legal documents, and embed snippets.
+- `scan_cookies`: Categorizes cookies from response headers and tracking references from HTML. It does not run scripts, so an empty result does not prove there are no cookies or trackers.
+- `generate_documents`: Drafts website policies, terms, and related notices from company details and reported practices. Review them before publishing.
+- `generate_docs_questionnaire`: Drafts website policies and notices from answers to the intake questionnaire.
+- `generate_dpa`: Returns a Markdown Data Processing Addendum draft for named parties. Missing terms, including the processor’s actual safeguards and sub-processor authorization, are marked for the parties to complete and review.
+- `verify_compliance`: Reads stored audit results for a registered site. Returns the audit timestamp, a record ID, legacy status fields and an inline SVG badge that states whether an audit is on record. Does not re-audit the site or issue a compliance verdict. `badge_embed` is `null`.
+- `list_sites`: Lists owned site records and saved audit summaries. The legacy `compliant` filter selects records with an audit score of at least 90; it does not indicate legal status.
+- `get_site`: Retrieves stored site details, settings, documents and embed snippets. A stored findings narrative reflects the date of its audit.
 - `add_site`: Registers a new monitored website property in your Paperloo workspace with default GDPR/CCPA jurisdictions and embed script.
 - `delete_site`: Permanently removes a monitored website property and its associated compliance records after explicit domain confirmation.
-- `get_questionnaire_schema`: Returns the structured compliance intake questionnaire schema scoped by document type.
-- `export_documents`: Exports legal compliance documents attached to a monitored site in Markdown, semantic HTML, or structured JSON format.
+- `get_questionnaire_schema`: Returns intake questions grouped by draft document type.
+- `export_documents`: Exports stored website documents in Markdown, HTML or JSON without changing them.
 
 ## Example Prompts
 
-1. **Full Client Compliance Audit**
-   > Audit `https://example.com` using Paperloo for GDPR, CCPA, pre-consent cookie tracking, Google Consent Mode v2 defaults, WCAG 2.1 AA accessibility, and EU AI Act Article 50 disclosures, then summarize prioritized remediation steps.
+1. **Technical Website Audit**
+   > Inspect `https://example.com` with Paperloo. Summarize the HTTPS and response-header observations, cookie and consent markers, and the selected accessibility and AI disclosure checks. State what the scan could not measure.
 
 2. **Client Onboarding & Consent Setup**
-   > Register `https://client-site.com` as "Client Co" in Paperloo, scan its cookies, configure Google Consent Mode v2 with GTM container `GTM-XXXXXXX`, and generate a Privacy Policy and Cookie Policy for GDPR and CCPA.
+   > Register `https://client-site.com` as "Client Co" in Paperloo, scan its cookie headers, save GTM container `GTM-XXXXXXX`, and draft a Privacy Policy and Cookie Policy for review.
 
 ## Links
 
