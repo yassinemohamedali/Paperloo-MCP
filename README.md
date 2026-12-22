@@ -9,14 +9,14 @@
 - **Detect**: live audits of TLS, security headers, cookies and third-party trackers, WCAG 2.1 AA, and EU AI Act Article 50 disclosures.
 - **Explain**: every finding arrives with the statute or standard behind it and the priority to fix it.
 - **Fix**: Consent Mode v2 defaults, Google Tag Manager wiring, and pre-consent tracker blocking, with ready-to-paste embed snippets.
-- **Verify**: re-audit a site and get a verification hash, compliance status and an embeddable trust badge.
-- **Document**: statutory policy suites, DPAs and accessibility statements drafted from your jurisdiction and company inputs.
+- **Verify**: re-audit a site and get a verification hash, an evidence summary and an embeddable badge that states what was measured.
+- **Document**: policy suites, DPAs and accessibility statements drafted from your jurisdiction and company inputs, for counsel to review.
 
 Run it from Claude Desktop, Cursor, or any MCP client. Discovery is open; tool calls need a workspace API key.
 
 ## What the audits found
 
-The measurements behind the tool, published separately so you can read them without installing anything: [158 agency sites, one clean browser each: 44% fired trackers before anyone consented](https://dev.to/yassinemohamedali/158-agency-sites-one-clean-browser-each-44-fired-trackers-before-anyone-consented-pok).
+The measurements behind the tool, published separately so you can read them without installing anything: [158 agency sites, one clean browser each: 44% fired trackers before anyone consented](https://dev.to/yassinemohamedali/158-agency-sites-one-clean-browser-each-44-fired-trackers-before-anyone-consented-pok) (20 December 2026).
 
 ## Remote Endpoint
 
@@ -83,10 +83,10 @@ Add the following configuration to `~/.cursor/mcp.json` (or `.cursor/mcp.json` i
 - `configure_gtm_integration`: Configures and saves a Google Tag Manager container binding, Consent Mode v2 default signals, and consent update trigger settings for a monitored site.
 - `get_gtm_container_setup`: Generates ready-to-install Google Tag Manager `<head>` and `<body>` snippets pre-populated with Consent Mode v2 defaults and consent trigger recipes.
 - `scan_cookies`: Scans a target URL for `Set-Cookie` headers and third-party tracking scripts, returning an inventory grouped into Necessary, Analytics, Marketing, and Preferences.
-- `generate_documents`: Synthesizes a tailored statutory legal document suite (Privacy, Terms, Cookie Policy, EULA, Acceptable Use, Disclaimer, Return Policy, Accessibility Statement) from company and jurisdiction inputs.
+- `generate_documents`: Synthesizes a tailored legal document suite (Privacy, Terms, Cookie Policy, EULA, Acceptable Use, Disclaimer, Return Policy, Accessibility Statement) from company and jurisdiction inputs.
 - `generate_docs_questionnaire`: Synthesizes a legal compliance document suite from answers gathered against the structured intake questionnaire schema.
 - `generate_dpa`: Generates a standalone GDPR Article 28 Data Processing Addendum (DPA) in Markdown between a named Data Controller and Data Processor.
-- `verify_compliance`: Evaluates a registered site's audit-derived compliance posture and issues a verification hash, compliance status, inline SVG trust badge, and HTML embed snippet.
+- `verify_compliance`: Evaluates a registered site's audit evidence and issues a verification hash, an evidence summary, an inline SVG badge that states what was measured, and an HTML embed snippet.
 - `list_sites`: Lists monitored website properties belonging to your organization with status filters (`all`, `active`, `compliant`, `needs_audit`) and pagination.
 - `get_site`: Retrieves the full stored profile for a single monitored website, including cookie banner configuration, GTM settings, legal documents, and embed snippets.
 - `add_site`: Registers a new monitored website property in your Paperloo workspace with default GDPR/CCPA jurisdictions and embed script.
