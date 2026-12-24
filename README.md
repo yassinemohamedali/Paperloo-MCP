@@ -1,6 +1,8 @@
 [![AllMCPs Verified](https://allmcps.com/api/badge/paperloo-compliance-mcp)](https://allmcps.com/mcp/paperloo-compliance-mcp?verify=ef42d9d3-890d-48bb-bf35-3a69c7dab0f5)
 
 # Paperloo MCP Server
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-yassinemohamedali-paperloo-mcp-54521308/badge.svg)](https://www.tensorblock.co/mcp/servers/github-yassinemohamedali-paperloo-mcp-54521308)
+
 
 [![Listed on clauderules.net](https://clauderules.net/api/badge/io-github-yassinemohamedali-paperloo)](https://clauderules.net/mcp/io-github-yassinemohamedali-paperloo)
 
