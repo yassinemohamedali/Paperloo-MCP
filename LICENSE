@@ -1,0 +1,15 @@
+Copyright (c) 2026 Yassine Mohamed Ali. All rights reserved.
+
+Paperloo is proprietary software. This public repository is published for
+reference only: so that anyone can read how the product measures consent, and
+so that security researchers and customers can see what it does.
+
+The hosted service is the product, at https://paperloo.vercel.app until
+paperloo.org is bought and pointed at it; change this line when the domain does.
+No licence is granted to use, copy, modify, merge, publish, distribute,
+sublicense, sell, host or create derivative works from this code, in whole or in
+part, without prior written permission from the copyright holder.
+
+Reading it is not a licence to run it. If you want to use Paperloo, use the
+hosted service or ask for a commercial licence.
+
